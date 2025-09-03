@@ -1,18 +1,10 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   lint:
     if: github.repository_owner == 'LuciNyan'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
       - name: Set node
@@ -31,7 +23,7 @@ jobs:
 
   typecheck:
     if: github.repository_owner == 'LuciNyan'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
       - name: Set node
@@ -50,7 +42,7 @@ jobs:
 
   test:
     if: github.repository_owner == 'LuciNyan'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
       - name: Set node
